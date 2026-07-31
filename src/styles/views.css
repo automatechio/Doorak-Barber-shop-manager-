@@ -1,0 +1,238 @@
+/* ──────────────────────────────────────────────────────
+ *  Views — Insights/Analytics view styles
+ *  Design System Governance & Specification V1.0
+ * ────────────────────────────────────────────────────── */
+
+/* ─── Insights Hero ──────────────────────────────────── */
+.insights-hero {
+  margin: var(--space-xs) 0 var(--space-xl);
+}
+
+.insights-hero h2 {
+  font-size: var(--text-h1);
+  font-family: var(--font-header);
+  margin: 0 0 var(--space-sm);
+}
+
+.insights-hero > p:last-child {
+  font-size: var(--text-body-sm);
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.date-filters {
+  display: flex;
+  gap: var(--space-sm);
+  overflow-x: auto;
+  padding-bottom: var(--space-md);
+}
+
+.filter-btn {
+  background: var(--surface-card);
+  color: var(--text-muted);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-full);
+  padding: 6px var(--space-md);
+  font-size: var(--text-body-sm);
+  white-space: nowrap;
+  transition: all var(--duration-fast) var(--ease-out);
+}
+
+.filter-btn:hover {
+  background: var(--surface-card-subtle);
+  color: var(--text-primary);
+}
+
+.filter-btn.active {
+  background: var(--brand-secondary);
+  color: var(--text-on-accent);
+  border-color: var(--brand-secondary);
+  font-weight: 700;
+}
+
+/* ─── Metric Grid ────────────────────────────────────── */
+.metric-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-md);
+}
+
+.metric-card {
+  border-radius: var(--radius-lg);
+  padding: var(--space-md);
+  min-height: 130px;
+  border: 1px solid var(--border-default);
+  background: var(--surface-card);
+  transition: transform var(--duration-normal) var(--ease-out);
+}
+
+.metric-card:hover {
+  transform: translateY(-2px);
+}
+
+.metric-card small {
+  display: block;
+  font-size: var(--text-micro);
+  font-weight: 600;
+  margin: 10px 0 var(--space-sm);
+}
+
+.metric-card strong {
+  font-size: var(--text-h2);
+  font-family: var(--font-header);
+}
+
+.metric-icon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  font-size: 18px;
+}
+
+/* ─── Metric card variants ───────────────────────────── */
+.metric-card.mint {
+  background: rgba(13, 148, 136, 0.05);
+  border-color: rgba(13, 148, 136, 0.2);
+}
+
+.metric-card.mint .metric-icon {
+  background: rgba(13, 148, 136, 0.15);
+  color: var(--brand-secondary);
+}
+
+.metric-card.mint small,
+.metric-card.mint strong {
+  color: var(--brand-secondary);
+}
+
+.metric-card.peach {
+  background: rgba(245, 158, 11, 0.05);
+  border-color: rgba(245, 158, 11, 0.2);
+}
+
+.metric-card.peach .metric-icon {
+  background: rgba(245, 158, 11, 0.15);
+  color: var(--brand-accent);
+}
+
+.metric-card.peach small,
+.metric-card.peach strong {
+  color: var(--brand-accent);
+}
+
+.metric-card.lavender {
+  background: rgba(167, 139, 250, 0.05);
+  border-color: rgba(167, 139, 250, 0.2);
+}
+
+.metric-card.lavender .metric-icon {
+  background: rgba(167, 139, 250, 0.15);
+  color: #a78bfa;
+}
+
+.metric-card.lavender small,
+.metric-card.lavender strong {
+  color: #a78bfa;
+}
+
+.metric-card.blue {
+  background: rgba(96, 165, 250, 0.05);
+  border-color: rgba(96, 165, 250, 0.2);
+}
+
+.metric-card.blue .metric-icon {
+  background: rgba(96, 165, 250, 0.15);
+  color: #60a5fa;
+}
+
+.metric-card.blue small,
+.metric-card.blue strong {
+  color: #60a5fa;
+}
+
+/* ─── Barber Performance ─────────────────────────────── */
+.barber-performance {
+  display: grid;
+  gap: var(--space-sm);
+}
+
+.performance-card {
+  background: var(--surface-card);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  padding: var(--space-md);
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  transition: all var(--duration-fast) var(--ease-out);
+}
+
+.performance-card:hover {
+  border-color: var(--border-accent);
+  background: var(--surface-card-subtle);
+}
+
+.performance-card .avatar {
+  background: var(--brand-secondary);
+  color: var(--text-on-accent);
+}
+
+.performance-main {
+  flex: 1;
+}
+
+.performance-main b {
+  display: block;
+  font-size: var(--text-body-lg);
+  color: var(--text-primary);
+  font-family: var(--font-header);
+}
+
+.performance-main small {
+  color: var(--text-muted);
+  font-size: var(--text-micro);
+}
+
+.performance-stats {
+  font-size: var(--text-micro);
+  text-align: left;
+  color: var(--brand-accent);
+  font-weight: 700;
+  line-height: 1.7;
+}
+
+/* ─── Insight Note ───────────────────────────────────── */
+.insight-note {
+  display: flex;
+  gap: var(--space-sm);
+  margin-top: var(--space-xl);
+  padding: var(--space-md);
+  background: var(--status-warning-dim);
+  border: 1px solid rgba(245, 158, 11, 0.2);
+  border-radius: var(--radius-md);
+  color: var(--brand-accent);
+  font-size: var(--text-body-sm);
+  line-height: 1.5;
+}
+
+.insight-note span {
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.insight-note p {
+  margin: 0;
+}
+
+/* ─── Small screens ──────────────────────────────────── */
+@media (max-width: 375px) {
+  .metric-grid {
+    gap: var(--space-sm);
+  }
+  .metric-card {
+    padding: var(--space-sm);
+    min-height: 115px;
+  }
+}

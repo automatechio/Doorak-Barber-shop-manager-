@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#121212" />
+  <meta name="description" content="دُورَك — تطبيق ذكي لإدارة طابور صالون الحلاقة. إدارة العملاء والخدمات والمدفوعات بسهولة." />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <title>دُورَك | إدارة صالون الحلاقة</title>
+</head>
+<body>
+  <main class="app-shell">
+    <div id="syncDebugger" style="display:none; background:red; color:white; padding:10px; margin-bottom:10px; border-radius:8px; font-family:monospace; direction:ltr; text-align:left;"></div>
+    
+    <!-- ═══════════════════════════════════════════ -->
+    <!--  SAAS AUTH & PIN VIEWS                      -->
+    <!-- ═══════════════════════════════════════════ -->
+    
+    <!-- Auth Login View (SaaS) -->
+    <section id="authView" class="view" style="display: none; padding-top: 100px; text-align: center;">
+      <div style="max-width: 350px; margin: 0 auto; background: var(--bg-surface); padding: 24px; border-radius: 20px; border: 1px solid var(--border-light);">
+        <div class="brand-mark" style="font-size: 32px; margin-bottom: 24px; display: inline-block;">دُورَك</div>
+        <h2 style="margin-bottom: 8px;">تسجيل دخول المحل</h2>
+        <p class="eyebrow" style="margin-bottom: 24px;">النسخة السحابية للأعمال</p>
+        
+        <div class="input-group">
+          <label>البريد الإلكتروني / حساب المحل</label>
+          <input type="email" id="authEmail" placeholder="shop@doorak.com" dir="ltr" />
+        </div>
+        <div class="input-group">
+          <label>كلمة المرور</label>
+          <input type="password" id="authPassword" placeholder="••••••••" dir="ltr" />
+        </div>
+        
+        <button id="authLoginBtn" class="primary-button" style="width: 100%; margin-top: 16px;">دخول</button>
+        <p id="authError" style="color: #ff4b4b; margin-top: 16px; font-size: 14px; display: none;"></p>
+      </div>
+    </section>
+
+    <!-- Daily PIN Lock View -->
+    <section id="pinView" class="view" style="display: none; padding-top: 100px; text-align: center; z-index: 1000; position: relative;">
+      <div style="max-width: 350px; margin: 0 auto; background: var(--bg-surface); padding: 24px; border-radius: 20px; border: 1px solid var(--border-light);">
+        <h2 style="margin-bottom: 8px;" id="pinTitle">القفل اليومي</h2>
+        <p class="eyebrow" style="margin-bottom: 24px;" id="pinSubtitle">أدخل الرمز السري لبدء يوم عمل جديد</p>
+        
+        <div style="display: flex; gap: 8px; justify-content: center; margin-bottom: 24px; direction: ltr;">
+          <input type="password" class="pin-digit" maxlength="1" pattern="[0-9]" inputmode="numeric" />
+          <input type="password" class="pin-digit" maxlength="1" pattern="[0-9]" inputmode="numeric" />
+          <input type="password" class="pin-digit" maxlength="1" pattern="[0-9]" inputmode="numeric" />
+          <input type="password" class="pin-digit" maxlength="1" pattern="[0-9]" inputmode="numeric" />
+        </div>
+        
+        <button id="pinSubmitBtn" class="primary-button" style="width: 100%;">تأكيد</button>
+        <p id="pinError" style="color: #ff4b4b; margin-top: 16px; font-size: 14px; display: none;"></p>
+      </div>
+    </section>
+
+    <!-- ─── Top Bar ──────────────────────────────── -->
+    <header class="topbar">
+      <div class="brand-mark">دُورَك</div>
+      <div class="top-copy">
+        <p id="todayLabel">اليوم</p>
+        <h1>أهلًا بك، <span>يا بطل</span></h1>
+      </div>
+      <div style="display: flex; gap: 8px;">
+        <button class="icon-button" id="endDayButton" aria-label="تقفيل اليوم" title="تقفيل اليوم">🌙</button>
+        <button class="icon-button" id="settingsButton" aria-label="الإعدادات">⚙</button>
+      </div>
+    </header>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!--  QUEUE VIEW                                 -->
+    <!-- ═══════════════════════════════════════════ -->
+    <section id="queueView" class="view active">
+
+      <!-- Summary Card -->
+      <section class="hero-card">
+        <div class="hero-orb"></div>
+        <div class="hero-copy">
+          <p>ملخص اليوم</p>
+          <strong id="incomeTotal">٠ ج.م</strong>
+          <span id="tipsTotal">إكراميات ٠ ج.م</span>
+        </div>
+        <div class="hero-stat">
+          <b id="customerCount">٠</b>
+          <span>عميل<br>اليوم</span>
+        </div>
+      </section>
+
+
+
+      <!-- In Service -->
+      <section class="section-heading live-heading">
+        <div>
+          <p class="eyebrow">حالة الصالون</p>
+          <h2>على الكراسي الآن</h2>
+        </div>
+        <span class="live-chip">
+          <i></i>
+          <span id="chairStatus">٠ / ٢ مشغول</span>
+        </span>
+      </section>
+      <section class="chairs-strip" id="inServiceList"></section>
+      <section class="capacity-empty" id="capacityEmpty">
+        <span>✂</span>
+        <p>الكراسي جاهزة لعملاء اليوم</p>
+      </section>
+
+      <!-- Waiting List -->
+      <section class="section-heading waiting-heading">
+        <div>
+          <p class="eyebrow">الطابور المباشر</p>
+          <h2>في الانتظار</h2>
+        </div>
+        <span class="queue-count" id="waitingCount">٠ عميل</span>
+      </section>
+      <section class="waiting-list" id="waitingList"></section>
+      <section class="empty-state" id="emptyState">
+        <span>💈</span>
+        <h3>يوم هادئ حتى الآن</h3>
+        <p>أضف أول عميل وسيأخذ مكانه تلقائيًا.</p>
+      </section>
+
+    </section>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!--  INSIGHTS VIEW                              -->
+    <!-- ═══════════════════════════════════════════ -->
+    <section id="insightsView" class="view">
+
+      <section class="insights-hero">
+        <p class="eyebrow">قراءة سريعة</p>
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+          <h2 style="margin: 0;">أداء الصالون</h2>
+        </div>
+        <div class="date-filters" style="display: flex; gap: 8px; overflow-x: auto; padding-bottom: 10px;">
+          <button class="filter-btn active" data-filter="today">اليوم</button>
+          <button class="filter-btn" data-filter="week">الأسبوع</button>
+          <button class="filter-btn" data-filter="month">الشهر</button>
+          <button class="filter-btn" data-filter="all">الكل</button>
+        </div>
+      </section>
+
+      <section class="metric-grid">
+        <article class="metric-card gold" style="background: var(--gold-grad); color: white; border:none; grid-column: span 2;">
+          <span class="metric-icon" style="color: white; opacity:0.8;">💰</span>
+          <small style="color: rgba(255,255,255,0.9);">إجمالي الدخل</small>
+          <strong id="totalIncome" style="color: white; font-size: 2rem;">٠ ج.م</strong>
+        </article>
+        <article class="metric-card mint">
+          <span class="metric-icon">👥</span>
+          <small>عدد الزبائن</small>
+          <strong id="totalCustomersCount">٠</strong>
+        </article>
+        <article class="metric-card lavender">
+          <span class="metric-icon">💵</span>
+          <small>الإكراميات</small>
+          <strong id="totalTipsValue">٠ ج.م</strong>
+        </article>
+        <article class="metric-card mint">
+          <span class="metric-icon">◷</span>
+          <small>متوسط الانتظار</small>
+          <strong id="avgWait">٠ د</strong>
+        </article>
+        <article class="metric-card peach">
+          <span class="metric-icon">✂</span>
+          <small>متوسط الخدمة</small>
+          <strong id="avgService">٠ د</strong>
+        </article>
+        <article class="metric-card lavender">
+          <span class="metric-icon">◉</span>
+          <small>أعلى وقت نشاط</small>
+          <strong id="peakHour">—</strong>
+        </article>
+        <article class="metric-card blue">
+          <span class="metric-icon">☺</span>
+          <small>رضا العملاء</small>
+          <strong id="ratingAverage">—</strong>
+        </article>
+      </section>
+
+      <section class="section-heading">
+        <div>
+          <p class="eyebrow">الفريق</p>
+          <h2>أداء الحلاقين</h2>
+        </div>
+        <span class="subtle-tag">اليوم</span>
+      </section>
+      <section class="barber-performance" id="barberPerformance"></section>
+
+      <!-- Customer Intelligence Leaderboard -->
+      <section class="section-heading" style="margin-top: var(--space-xl)">
+        <div>
+          <p class="eyebrow">العملاء</p>
+          <h2>لوحة شرف الصالون</h2>
+        </div>
+      </section>
+      
+      <div style="margin-bottom: var(--space-md); position: relative;">
+        <input type="tel" id="insightCustomerSearch" placeholder="ابحث برقم الهاتف عن أي عميل..." dir="rtl" autocomplete="off" style="width: 100%; padding: 12px 16px; border-radius: var(--radius-sm); border: 1px solid var(--border-color); font-family: var(--font-body); font-size: var(--text-body-lg);">
+        <div id="insightCustomerSearchDropdown" class="autocomplete-dropdown" style="display: none; top: 100%; left: 0; right: 0; z-index: 10;"></div>
+      </div>
+      
+      <section class="barber-performance" id="topCustomersList">
+        <!-- Top customers will be injected here -->
+      </section>
+
+      <section class="insight-note">
+        <span>💡</span>
+        <p id="insightMessage">ستظهر هنا ملاحظات مفيدة بعد أول خدمة.</p>
+      </section>
+
+    </section>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!--  SETTINGS VIEW                              -->
+    <!-- ═══════════════════════════════════════════ -->
+    <section id="settingsView" class="view">
+      <section class="section-heading">
+        <div>
+          <p class="eyebrow">إدارة الصالون</p>
+          <h2>الإعدادات السحابية</h2>
+        </div>
+      </section>
+
+      <section class="settings-card" style="background: white; padding: var(--space-md); border-radius: var(--radius-md); box-shadow: 0 4px 15px rgba(0,0,0,0.05); margin-bottom: var(--space-lg);">
+        <h3>الخدمات والأسعار</h3>
+        <div id="servicesList" style="margin-bottom: var(--space-md);"></div>
+        <button id="addServiceBtn" class="secondary" style="width:100%;">＋ إضافة خدمة جديدة</button>
+      </section>
+
+      <section class="settings-card" style="background: white; padding: var(--space-md); border-radius: var(--radius-md); box-shadow: 0 4px 15px rgba(0,0,0,0.05); margin-bottom: var(--space-lg);">
+        <h3>طاقم الحلاقين</h3>
+        <div id="barbersList" style="margin-bottom: var(--space-md);"></div>
+        <button id="addBarberBtn" class="secondary" style="width:100%;">＋ إضافة حلاق جديد</button>
+      </section>
+      
+      <section class="settings-card" style="background: white; padding: var(--space-md); border-radius: var(--radius-md); box-shadow: 0 4px 15px rgba(0,0,0,0.05);">
+        <h3>إعدادات أخرى</h3>
+        <label style="display:flex; justify-content:space-between; align-items:center; margin-bottom: var(--space-sm);">
+          <span>تفعيل الإكراميات (Tips)</span>
+          <input type="checkbox" id="tipsToggle" style="width: 24px; height: 24px;">
+        </label>
+        <button id="saveSettingsBtn" class="primary" style="width:100%; margin-top: var(--space-md);">حفظ المزامنة السحابية ☁️</button>
+        <button id="forceSyncBtn" class="secondary" style="width:100%; margin-top: var(--space-sm); border-color: var(--danger-color); color: var(--danger-color);">إجبار رفع البيانات ☁️ (للإصلاح)</button>
+      </section>
+
+    </section>
+  </main>
+
+  <!-- ─── Floating Add Button ────────────────────── -->
+  <button class="add-button" id="addButton">
+    <span>＋</span> إضافة عميل
+  </button>
+
+  <!-- ─── Bottom Navigation ──────────────────────── -->
+  <nav class="bottom-nav" aria-label="التنقل الرئيسي">
+    <button class="nav-item active" data-view="queueView">
+      <span>☷</span>الطابور
+    </button>
+    <button class="nav-item" data-view="insightsView">
+      <span>◫</span>التحليلات
+    </button>
+    <button class="nav-item" id="settingsNav">
+      <span>⚙</span>الإعدادات
+    </button>
+  </nav>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!--  DIALOGS                                        -->
+  <!-- ═══════════════════════════════════════════════ -->
+
+  <!-- Add Customer Dialog -->
+  <dialog id="addDialog">
+    <form method="dialog" class="sheet add-sheet">
+      <button class="close" value="cancel" aria-label="إغلاق">×</button>
+      <div class="sheet-symbol">＋</div>
+      <p class="eyebrow">إضافة سريعة</p>
+      <h2>عميل جديد</h2>
+      <p class="sheet-note">أدخل رقم الهاتف للتعرف على العملاء المتكررين، أو أضف بدون رقم.</p>
+      <label>
+        اسم العميل <em>اختياري</em>
+        <input id="customerName" autocomplete="name" placeholder="مثال: أحمد" />
+      </label>
+      <label>
+        رقم الهاتف <em>اختياري</em>
+        <div style="position: relative;">
+          <input id="customerPhone" inputmode="tel" type="tel" placeholder="01xxxxxxxxx" autocomplete="off" />
+          <div id="phoneAutocomplete" class="autocomplete-dropdown"></div>
+        </div>
+      </label>
+      <div id="profilePreview" class="profile-preview" hidden>
+        <!-- Filled dynamically when a known phone is detected -->
+      </div>
+      <div class="sheet-actions">
+        <button class="secondary" value="cancel">إلغاء</button>
+        <button class="primary" id="confirmAdd" value="default">إضافة للطابور</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Customer Profile Dialog -->
+  <dialog id="profileDialog">
+    <form method="dialog" class="sheet">
+      <button class="close" value="cancel" aria-label="إغلاق">×</button>
+      <p class="eyebrow">ملف العميل</p>
+      <h2 id="profileName">—</h2>
+      <p class="sheet-note" id="profilePhone">—</p>
+      <div class="profile-stats-grid">
+        <div class="profile-stat">
+          <span class="profile-stat-value" id="profileVisits">٠</span>
+          <span class="profile-stat-label">زيارات</span>
+        </div>
+        <div class="profile-stat">
+          <span class="profile-stat-value" id="profileSpent">٠ ج.م</span>
+          <span class="profile-stat-label">إجمالي الإنفاق</span>
+        </div>
+        <div class="profile-stat">
+          <span class="profile-stat-value" id="profileFavService">—</span>
+          <span class="profile-stat-label">الخدمة المفضلة</span>
+        </div>
+        <div class="profile-stat">
+          <span class="profile-stat-value" id="profileLastVisit">—</span>
+          <span class="profile-stat-label">آخر زيارة</span>
+        </div>
+      </div>
+      <div class="insight-note" style="margin-top: var(--space-md);">
+        <span>💡</span>
+        <p id="profileInsightNote" style="margin: 0; font-size: var(--text-body-sm); color: var(--text-secondary);">—</p>
+      </div>
+      <div class="sheet-actions">
+        <button class="primary" value="cancel">حسنًا</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Finish Service Dialog -->
+  <dialog id="finishDialog">
+    <form method="dialog" class="sheet">
+      <button class="close" value="cancel" aria-label="إغلاق">×</button>
+      <p class="eyebrow">إتمام الحساب</p>
+      <h2 id="finishTitle">حساب العميل</h2>
+      <p class="sheet-note">حدد الخدمات ثم سجّل المدفوع والتقييم إن وُجد.</p>
+      <div id="serviceChoices" class="service-choices"></div>
+      
+      <button type="button" class="text-button" id="showCustomServiceBtn" style="margin-top: var(--space-sm); font-size: var(--text-micro);">+ إضافة خدمة أخرى سريعة</button>
+      <div id="customServiceForm" style="display: none; flex-direction: row; gap: var(--space-sm); margin-top: var(--space-sm); align-items: center;">
+        <input type="text" id="customServiceName" placeholder="اسم الخدمة" style="flex: 2; margin-top: 0; min-height: 40px; font-size: var(--text-body-sm);" />
+        <input type="number" id="customServicePrice" placeholder="السعر" style="flex: 1; margin-top: 0; min-height: 40px; font-size: var(--text-body-sm);" />
+        <button type="button" class="secondary" id="confirmCustomService" style="flex: 1; min-height: 40px; padding: 0; font-size: var(--text-body-sm);">إضافة</button>
+      </div>
+
+      <div class="total-row" style="margin-top: var(--space-xl);">
+        <span>الإجمالي</span>
+        <strong id="paymentTotal">٠ ج.م</strong>
+      </div>
+      <label>
+        المبلغ المدفوع
+        <input id="paidAmount" inputmode="decimal" type="number" min="0" placeholder="٠" />
+      </label>
+      <p class="tip-preview" id="tipPreview">الإكرامية: ٠ ج.م</p>
+      <div class="feedback-block">
+        <div>
+          <b>تقييم العميل</b>
+          <small>اختياري — كيف كانت التجربة؟</small>
+        </div>
+        <div class="feedback-options" id="feedbackOptions">
+          <button type="button" data-rating="3" aria-label="جيدة جدًا">😃</button>
+          <button type="button" data-rating="2" aria-label="محايدة">😐</button>
+          <button type="button" data-rating="1" aria-label="سيئة">😞</button>
+        </div>
+      </div>
+      <div class="sheet-actions">
+        <button class="secondary" value="cancel">إلغاء</button>
+        <button class="primary" id="confirmFinish" value="default">إنهاء الخدمة</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Cancel Dialog -->
+  <dialog id="cancelDialog">
+    <form method="dialog" class="sheet">
+      <button class="close" value="cancel" aria-label="إغلاق">×</button>
+      <p class="eyebrow">إلغاء عميل</p>
+      <h2>تأكيد الإلغاء</h2>
+      <p class="sheet-note">هل أنت متأكد من إلغاء هذا العميل وحذفه من الطابور؟ لن يُحسب في الدخل أو الإحصائيات.</p>
+      <div class="sheet-actions">
+        <button class="secondary" value="cancel">تراجع</button>
+        <button class="primary" id="confirmCancel" style="background: var(--accent-red-dim); color: var(--accent-red); box-shadow: none;" value="default">نعم، ألغِ العميل</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Start Service Dialog -->
+  <dialog id="startDialog">
+    <form method="dialog" class="sheet">
+      <button class="close" value="cancel" aria-label="إغلاق">×</button>
+      <p class="eyebrow">خيارات العميل</p>
+      <h2>تحديد حلاق للعميل</h2>
+      <p class="sheet-note">اختر حلاقاً. إذا كان متاحاً سيبدأ الخدمة فوراً، وإلا سينتظره العميل.</p>
+      <div id="barberChoices" class="service-choices"></div>
+      <div class="sheet-actions">
+        <button class="secondary" value="cancel">إلغاء</button>
+        <button class="primary" id="confirmStart" value="default">تأكيد</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Auto Assign Confirmation Dialog -->
+  <dialog id="autoAssignDialog">
+    <form method="dialog" class="sheet">
+      <button class="close" value="cancel" aria-label="إغلاق">×</button>
+      <p class="eyebrow">النداء التلقائي</p>
+      <h2>نداء العميل التالي</h2>
+      <p class="sheet-note">الكرسي فارغ الآن للحلاق <strong id="autoBarberName" style="color: var(--accent-gold);">--</strong>.</p>
+      <p style="margin-bottom: 24px; font-weight: 500;">هل تريد بدء خدمة العميل <strong id="autoCustomerName" style="color: var(--accent-gold);">--</strong>؟</p>
+      <div class="sheet-actions">
+        <button class="secondary" value="cancel">تجاهل الآن</button>
+        <button class="primary" id="confirmAutoAssign" value="default">نعم، ابدأ الخدمة</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- End Day Dialog -->
+  <dialog id="endDayDialog">
+    <form method="dialog" class="sheet">
+      <button class="close" value="cancel" aria-label="إغلاق">×</button>
+      <p class="eyebrow">جرد اليوم</p>
+      <h2>تقفيل درج الكاشير</h2>
+      <p class="sheet-note">هذا سيغلق يوم العمل الحالي ويحسب العجز أو الزيادة.</p>
+      
+      <div class="total-row">
+        <span>الدخل المتوقع (بالنظام)</span>
+        <strong id="expectedIncome">٠ ج.م</strong>
+      </div>
+      
+      <label>
+        المبلغ الموجود فعلياً في الدرج
+        <input id="actualCashInput" inputmode="decimal" type="number" min="0" placeholder="٠" />
+      </label>
+      
+      <p class="tip-preview" id="cashDifference" style="text-align: center;">الفرق: ٠ ج.م</p>
+      
+      <div class="sheet-actions">
+        <button class="secondary" value="cancel">إلغاء</button>
+        <button class="primary" id="confirmEndDay" style="background: var(--accent-red-dim); color: var(--accent-red); box-shadow: none;" value="default">تأكيد وتقفيل اليوم</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Settings Dialog -->
+  <dialog id="settingsDialog">
+    <form method="dialog" class="sheet settings-sheet">
+      <button class="close" value="cancel" aria-label="إغلاق">×</button>
+      <p class="eyebrow">إعدادات الصالون</p>
+      <h2>تحكم في يومك</h2>
+      <div class="settings-group">
+        <div class="settings-label">الحلاقون</div>
+        <div id="barbersEditor"></div>
+        <button type="button" class="text-button" id="addBarber">＋ إضافة حلاق</button>
+      </div>
+      <div class="settings-group">
+        <div class="settings-label">الخدمات والأسعار</div>
+        <div id="servicesEditor"></div>
+        <button type="button" class="text-button" id="addService">＋ إضافة خدمة</button>
+      </div>
+      <div class="settings-group">
+        <div class="settings-label">نسخ احتياطي للبيانات</div>
+        <div style="display: flex; gap: 10px; margin-top: 10px;">
+          <button type="button" class="secondary" id="exportDataBtn" style="flex: 1; justify-content: center;">⬇ تصدير</button>
+          <button type="button" class="secondary" id="importDataBtn" style="flex: 1; justify-content: center;">⬆ استيراد</button>
+          <input type="file" id="importDataInput" accept=".json" style="display: none;" />
+        </div>
+      </div>
+      <label class="toggle-row">
+        <span>
+          تسجيل الإكراميات
+          <small>يحسب الفرق بين المدفوع والإجمالي</small>
+        </span>
+        <input id="tipsToggle" type="checkbox" />
+        <i></i>
+      </label>
+      <label class="toggle-row">
+        <span>
+          صوت واهتزاز
+          <small>تنبيهات صوتية واهتزاز عند الحركة</small>
+        </span>
+        <input id="soundToggle" type="checkbox" />
+        <i></i>
+      </label>
+      <div class="sheet-actions">
+        <button class="secondary" value="cancel">إلغاء</button>
+        <button class="primary" id="saveSettings" value="default">حفظ الإعدادات</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

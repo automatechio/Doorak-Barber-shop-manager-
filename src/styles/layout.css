@@ -1,0 +1,223 @@
+/* ──────────────────────────────────────────────────────
+ *  Layout — App shell, topbar, bottom nav, add button
+ *  Design System Governance & Specification V1.0
+ * ────────────────────────────────────────────────────── */
+
+/* ─── App Shell ──────────────────────────────────────── */
+.app-shell {
+  max-width: 690px;
+  margin: 0 auto;
+  padding: calc(var(--space-xl) + var(--safe-top)) var(--space-md) 170px;
+  position: relative;
+}
+
+/* ─── Top Bar (Sticky Glassmorphism) ─────────────────── */
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  margin-bottom: var(--space-lg);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  padding: var(--space-sm) 0;
+  background: var(--surface-overlay);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  /* slight negative margin to allow background bleed if needed, but standard for now */
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  background: linear-gradient(135deg, var(--brand-accent), #d4a23a);
+  color: var(--text-on-accent);
+  border-radius: var(--radius-sm);
+  font-size: 22px;
+  font-weight: 700;
+  box-shadow: var(--shadow-glow);
+  transition: transform var(--duration-normal) var(--ease-spring);
+  font-family: var(--font-header);
+}
+
+.brand-mark:hover {
+  transform: scale(1.05);
+}
+
+.top-copy {
+  flex: 1;
+}
+
+.top-copy p {
+  margin: 0 0 var(--space-xs);
+  color: var(--text-muted);
+  font-size: var(--text-micro);
+  font-weight: 500;
+}
+
+.top-copy h1 {
+  font-size: var(--text-h2);
+  margin: 0;
+}
+
+.top-copy h1 span {
+  color: var(--brand-accent);
+}
+
+/* ─── Icon Button (settings & eod) ────────────────────── */
+.icon-button {
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--border-default);
+  background: var(--surface-card);
+  color: var(--text-secondary);
+  font-size: 20px;
+  border-radius: var(--radius-sm);
+  width: 44px;
+  height: 44px;
+  cursor: pointer;
+  transition: all var(--duration-fast) var(--ease-out);
+}
+
+.icon-button:hover {
+  background: var(--surface-card-subtle);
+  color: var(--text-primary);
+  border-color: var(--border-accent);
+}
+
+/* ─── Add Customer FAB ───────────────────────────────── */
+.add-button {
+  position: fixed;
+  z-index: 10;
+  bottom: calc(48px + var(--safe-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  border: none;
+  border-radius: var(--radius-full);
+  background: var(--brand-accent);
+  color: var(--text-on-accent);
+  height: 56px;
+  padding: 0 var(--space-xl);
+  box-shadow: var(--shadow-glow), var(--shadow-card);
+  font-size: var(--text-body-lg);
+  font-weight: 700;
+  font-family: var(--font-body);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all var(--duration-normal) var(--ease-spring);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.add-button:hover {
+  transform: translateX(-50%) translateY(-2px);
+  box-shadow: 0 0 30px rgba(245, 158, 11, 0.4), var(--shadow-overlay);
+  background: #fbbf24; /* brighter amber */
+}
+
+.add-button:active {
+  transform: translateX(-50%) scale(0.97);
+}
+
+.add-button span {
+  font-size: 22px;
+  margin-left: var(--space-sm);
+  font-weight: 900;
+}
+
+/* ─── Bottom Navigation ──────────────────────────────── */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  right: 0;
+  left: 0;
+  z-index: 5;
+  display: flex;
+  justify-content: space-around; /* Distribute tabs avoiding FAB center */
+  padding: var(--space-sm) var(--space-md) calc(var(--space-md) + var(--safe-bottom));
+  background: var(--surface-overlay);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.nav-item {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  min-width: 80px;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-sm);
+  font: inherit;
+  font-size: var(--text-micro);
+  font-family: var(--font-body);
+  cursor: pointer;
+  transition: all var(--duration-normal) var(--ease-out);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 30%; /* Take 30% width so FAB can breathe in middle */
+}
+
+.nav-item span {
+  display: block;
+  font-size: 20px;
+  line-height: 1.1;
+  margin-bottom: var(--space-xs);
+  transition: transform var(--duration-normal) var(--ease-spring);
+}
+
+.nav-item:hover {
+  color: var(--text-secondary);
+}
+
+.nav-item:hover span {
+  transform: translateY(-2px);
+}
+
+.nav-item.active {
+  color: var(--brand-accent);
+  font-weight: 600;
+}
+
+.nav-item.active span {
+  transform: scale(1.15);
+}
+
+/* ─── Views ──────────────────────────────────────────── */
+.view {
+  display: none;
+  animation: fadeSlideUp var(--duration-slow) var(--ease-out);
+}
+
+.view.active {
+  display: block;
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ─── Small screens ──────────────────────────────────── */
+@media (max-width: 375px) {
+  .app-shell {
+    padding-right: var(--space-sm);
+    padding-left: var(--space-sm);
+  }
+
+  .nav-item {
+    min-width: 60px;
+  }
+}
