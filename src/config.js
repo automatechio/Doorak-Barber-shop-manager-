@@ -15,7 +15,7 @@ export const CONFIG = {
 
   // Database Settings
   DB_NAME: 'BarberQueueDB',
-  DB_VERSION: 3,
+  DB_VERSION: 4,
 
   // App Behavior
   AUTO_REFRESH_INTERVAL_MS: 60000, // 1 minute
@@ -25,9 +25,9 @@ export const CONFIG = {
     chairs: 2,
     tips: true,
     services: [
-      { id: 'hair', name: 'قص شعر', price: 100 },
-      { id: 'beard', name: 'ذقن', price: 60 },
-      { id: 'both', name: 'قص + ذقن', price: 150 },
+      { id: 'hair', name: 'قص شعر', price: 50 },
+      { id: 'beard', name: 'حلاقة ذقن موس', price: 20 },
+      { id: 'both', name: 'قص + ذقن', price: 60 },
     ],
     barbers: [
       { id: 'barber-1', name: 'كريم' },

@@ -64,6 +64,10 @@
   border: 1px solid var(--border-default);
   background: var(--surface-card);
   transition: transform var(--duration-normal) var(--ease-out);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
 }
 
 .metric-card:hover {
@@ -74,12 +78,13 @@
   display: block;
   font-size: var(--text-micro);
   font-weight: 600;
-  margin: 10px 0 var(--space-sm);
+  margin: var(--space-xs) 0 0;
 }
 
 .metric-card strong {
   font-size: var(--text-h2);
   font-family: var(--font-header);
+  unicode-bidi: isolate;
 }
 
 .metric-icon {
@@ -194,6 +199,8 @@
   color: var(--text-muted);
   font-size: var(--text-micro);
 }
+
+
 
 .performance-stats {
   font-size: var(--text-micro);

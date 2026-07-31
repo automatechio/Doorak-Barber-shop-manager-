@@ -129,7 +129,9 @@ CREATE POLICY "Shops can manage their profiles" ON profiles
 -- Triggers for updated_at
 -- ========================================================
 CREATE OR REPLACE FUNCTION update_modified_column()
-RETURNS TRIGGER AS $$
+RETURNS TRIGGER 
+SET search_path = ''
+AS $$
 BEGIN
     NEW.updated_at = NOW();
     RETURN NEW;

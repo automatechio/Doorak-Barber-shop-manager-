@@ -132,6 +132,7 @@ button {
   font-family: var(--font-header);
   color: var(--brand-accent);
   line-height: 1.2;
+  unicode-bidi: isolate;
 }
 
 .hero-copy span {
@@ -410,12 +411,12 @@ button {
 }
 
 .cancel-action {
-  background: var(--surface-card-subtle);
-  color: var(--text-muted);
-  border: none;
+  background: var(--surface-card);
+  color: var(--status-danger);
+  border: 1px solid var(--status-danger-dim);
   border-radius: var(--radius-sm);
-  width: 44px;
-  height: 44px;
+  width: 36px;
+  height: 36px;
   font-size: 20px;
   display: grid;
   place-items: center;
@@ -458,6 +459,7 @@ dialog {
   background: transparent;
   max-height: 100vh;
   max-height: 100dvh;
+  margin: auto auto 0 auto; /* Push to bottom for bottom sheet effect */
 }
 
 dialog::backdrop {
@@ -474,7 +476,7 @@ dialog::backdrop {
   border: 1px solid var(--border-default);
   border-bottom: none;
   padding: var(--space-xl) var(--space-lg) calc(var(--space-xl) + var(--safe-bottom));
-  margin-top: 10vh;
+  margin-top: 10vh; /* Optional, gives some space from top */
   min-height: 300px;
   animation: sheetSlideUp var(--duration-normal) var(--ease-out);
 }
@@ -506,13 +508,13 @@ dialog::backdrop {
   top: var(--space-lg);
   display: grid;
   place-items: center;
-  border: 1px solid var(--border-default);
+  border: none; /* Removed border */
   background: var(--surface-card-subtle);
   color: var(--text-secondary);
   font-size: 20px;
-  border-radius: var(--radius-md);
-  width: 44px;
-  height: 44px;
+  border-radius: 50%; /* Make it circular */
+  width: 36px;
+  height: 36px;
   cursor: pointer;
 }
 
@@ -637,6 +639,7 @@ input:focus {
 .total-row strong {
   color: var(--brand-accent);
   font-family: var(--font-header);
+  unicode-bidi: isolate;
 }
 
 .tip-preview {
@@ -705,7 +708,7 @@ input:focus {
 }
 
 .delete-item {
-  border: 1px solid var(--status-danger-dim);
+  border: none; /* Removed border */
   color: var(--status-danger);
   background: var(--status-danger-dim);
   border-radius: var(--radius-sm);
@@ -725,4 +728,41 @@ input:focus {
   align-items: center;
   justify-content: space-between;
   padding: var(--space-md) 0;
+  cursor: pointer;
 }
+
+.toggle-row input[type="checkbox"] {
+  display: none;
+}
+
+.toggle-row i {
+  position: relative;
+  display: inline-block;
+  width: 48px;
+  height: 28px;
+  background-color: var(--border-default);
+  border-radius: var(--radius-full);
+  transition: background-color var(--duration-fast) var(--ease-out);
+}
+
+.toggle-row i::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 24px;
+  height: 24px;
+  background-color: white;
+  border-radius: 50%;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+.toggle-row input:checked + i {
+  background-color: var(--brand-secondary);
+}
+
+.toggle-row input:checked + i::after {
+  transform: translateX(20px);
+}
+

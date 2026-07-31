@@ -50,7 +50,7 @@ export function renderQueue(callbacks = {}) {
   $('inServiceList').innerHTML = state.barbers
     .map((barber) => {
       const activeCustomer = active.find(c => c.barberId === barber.id);
-      
+
       if (activeCustomer) {
         const c = activeCustomer;
         const elapsed = Date.now() - c.startedAt;
@@ -146,7 +146,7 @@ export function renderInsights() {
   $('avgService').textContent = insights.avgService;
   $('peakHour').textContent = insights.peakHour;
   $('ratingAverage').textContent = insights.ratingAverage;
-  
+
   if ($('totalIncome')) $('totalIncome').textContent = money(insights.totalIncome);
   if ($('totalCustomersCount')) $('totalCustomersCount').textContent = insights.totalCustomers.toLocaleString('ar-EG');
   if ($('totalTipsValue')) $('totalTipsValue').textContent = money(insights.totalTips);
@@ -182,7 +182,7 @@ export function renderInsights() {
           $('topCustomersList').innerHTML = '<div style="text-align:center; padding: 20px; color: var(--text-muted);">لا يوجد عملاء مسجلين بعد.</div>';
           return;
         }
-        
+
         // Sort by visits (descending), then by total spent
         profiles.sort((a, b) => {
           if (b.visits !== a.visits) return b.visits - a.visits;
@@ -207,7 +207,7 @@ export function renderInsights() {
               </div>
             </article>`;
           }).join('');
-          
+
           // Bind clicks for leaderboard
           document.querySelectorAll('#topCustomersList [data-profile]').forEach((el) => {
             el.onclick = () => window.callbacks?.onProfile?.(el.dataset.profile);

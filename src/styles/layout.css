@@ -21,7 +21,7 @@
   top: 0;
   z-index: 20;
   padding: var(--space-sm) 0;
-  background: var(--surface-overlay);
+  background: var(--surface-glass);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-radius: 0 0 var(--radius-lg) var(--radius-lg);
@@ -31,7 +31,9 @@
 .brand-mark {
   display: grid;
   place-items: center;
-  width: 44px;
+  min-width: 44px;
+  width: max-content;
+  padding: 0 var(--space-sm);
   height: 44px;
   background: linear-gradient(135deg, var(--brand-accent), #d4a23a);
   color: var(--text-on-accent);
@@ -92,14 +94,14 @@
 .add-button {
   position: fixed;
   z-index: 10;
-  bottom: calc(48px + var(--safe-bottom));
-  left: 50%;
-  transform: translateX(-50%);
+  bottom: calc(80px + var(--safe-bottom));
+  left: var(--space-xl);
+  transform: none;
   border: none;
   border-radius: var(--radius-full);
   background: var(--brand-accent);
   color: var(--text-on-accent);
-  height: 56px;
+  height: 52px;
   padding: 0 var(--space-xl);
   box-shadow: var(--shadow-glow), var(--shadow-card);
   font-size: var(--text-body-lg);
@@ -114,13 +116,13 @@
 }
 
 .add-button:hover {
-  transform: translateX(-50%) translateY(-2px);
+  transform: translateY(-2px);
   box-shadow: 0 0 30px rgba(245, 158, 11, 0.4), var(--shadow-overlay);
   background: #fbbf24; /* brighter amber */
 }
 
 .add-button:active {
-  transform: translateX(-50%) scale(0.97);
+  transform: scale(0.97);
 }
 
 .add-button span {
@@ -139,7 +141,7 @@
   display: flex;
   justify-content: space-around; /* Distribute tabs avoiding FAB center */
   padding: var(--space-sm) var(--space-md) calc(var(--space-md) + var(--safe-bottom));
-  background: var(--surface-overlay);
+  background: var(--surface-glass);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-top: 1px solid var(--border-subtle);
@@ -161,7 +163,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  flex: 0 0 30%; /* Take 30% width so FAB can breathe in middle */
+  flex: 1; /* Distribute tabs evenly */
 }
 
 .nav-item span {
@@ -210,7 +212,7 @@
   }
 }
 
-/* ─── Small screens ──────────────────────────────────── */
+/* ─── Media Queries ────────────────────────────────────── */
 @media (max-width: 375px) {
   .app-shell {
     padding-right: var(--space-sm);
@@ -219,5 +221,12 @@
 
   .nav-item {
     min-width: 60px;
+  }
+}
+
+@media (min-width: 768px) {
+  .app-shell {
+    padding-right: var(--space-xl);
+    padding-left: var(--space-xl);
   }
 }

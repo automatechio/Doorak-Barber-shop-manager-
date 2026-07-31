@@ -9,35 +9,37 @@
   /* ─── 1. Semantic Color Tokens ─────────────────── */
   
   /* Brand Colors (Raw) */
-  --brand-primary: #1E293B; /* Deep Trust Navy */
-  --brand-secondary: #0D9488; /* Fresh Mint Teal */
-  --brand-accent: #F59E0B; /* Vibrant Amber */
+  --brand-primary: #1e293b; /* Deep Trust Navy */
+  --brand-secondary: #0d9488; /* Fresh Mint Teal */
+  --brand-accent: #f59e0b; /* Vibrant Amber */
 
   /* Surfaces & Backgrounds */
-  --surface-base: #0f172a; /* Dark Navy Base */
-  --surface-card: #1e293b; /* Deep Trust Navy for Cards */
-  --surface-card-subtle: #334155;
-  --surface-overlay: rgba(15, 23, 42, 0.7);
+  --surface-base: #F8FAFC; /* Very light cool-gray */
+  --surface-card: #FFFFFF; /* Pure white */
+  --surface-card-subtle: #f0edef;
+  --surface-overlay: rgba(30, 41, 59, 0.6); /* Navy scrim */
+  --surface-glass: rgba(255, 255, 255, 0.85);
 
   /* Status Tokens */
-  --status-success: #0D9488;
+  --status-success: #0d9488; /* Repurposed Teal for success */
   --status-success-dim: rgba(13, 148, 136, 0.15);
-  --status-warning: #F59E0B;
+  --status-warning: #f59e0b;
   --status-warning-dim: rgba(245, 158, 11, 0.15);
-  --status-danger: #EF4444;
+  --status-danger: #EF4444; /* Danger Red */
   --status-danger-dim: rgba(239, 68, 68, 0.15);
-  --status-live: #10B981; /* Brighter green for live dot */
+  --status-live: #10B981;
 
   /* Text & Icon Tokens */
-  --text-primary: #F8FAFC; /* Clean Slate Gray */
-  --text-secondary: #94A3B8;
-  --text-muted: #64748B;
-  --text-on-accent: #0f172a;
+  --text-primary: #1b1b1d; /* Dark text for light mode */
+  --text-secondary: #45474c;
+  --text-muted: #75777d;
+  --text-on-accent: #ffffff; /* White text on buttons */
+  --text-inverse: #ffffff;
 
   /* Borders */
-  --border-default: rgba(248, 250, 252, 0.1);
-  --border-subtle: rgba(248, 250, 252, 0.05);
-  --border-accent: rgba(245, 158, 11, 0.3);
+  --border-default: #c5c6cd;
+  --border-subtle: rgba(0, 0, 0, 0.05);
+  --border-accent: #0d9488;
 
   /* ─── 2. Typography Scale (Cairo/Tajawal) ─────── */
   --font-header: 'Cairo', Tahoma, sans-serif;
@@ -58,15 +60,15 @@
   --space-xl: 32px;
 
   /* ─── 4. Radii & Shadows ───────────────────────── */
-  --radius-sm: 8px;
-  --radius-md: 14px;
-  --radius-lg: 20px;
-  --radius-xl: 28px;
-  --radius-full: 999px;
+  --radius-sm: 8px; /* Small elements, inputs */
+  --radius-md: 14px; /* Queue cards, primary action buttons */
+  --radius-lg: 20px; /* High-level Hero cards, active chairs */
+  --radius-xl: 28px; /* Bottom Sheets top corners */
+  --radius-full: 9999px;
 
   --shadow-flat: none;
-  --shadow-card: 0 4px 12px rgba(0,0,0, 0.2);
-  --shadow-overlay: 0 -8px 24px rgba(0,0,0, 0.3);
+  --shadow-card: 0 4px 12px rgba(0, 0, 0, 0.06);
+  --shadow-overlay: 0 -8px 24px rgba(0, 0, 0, 0.15);
   --shadow-glow: 0 0 20px rgba(245, 158, 11, 0.2);
 
   /* ─── Transitions ──────────────────────────────── */

@@ -43,6 +43,10 @@ export function initDB() {
         const customersStore = db.createObjectStore('customers', { keyPath: 'id' });
         customersStore.createIndex('sessionId', 'sessionId', { unique: false });
         customersStore.createIndex('createdAt', 'createdAt', { unique: false });
+      } else {
+        const customersStore = e.target.transaction.objectStore('customers');
+        if (!customersStore.indexNames.contains('sessionId')) customersStore.createIndex('sessionId', 'sessionId', { unique: false });
+        if (!customersStore.indexNames.contains('createdAt')) customersStore.createIndex('createdAt', 'createdAt', { unique: false });
       }
       
       // Store for transactions
@@ -51,6 +55,11 @@ export function initDB() {
         transactionsStore.createIndex('sessionId', 'sessionId', { unique: false });
         transactionsStore.createIndex('customerId', 'customerId', { unique: false });
         transactionsStore.createIndex('createdAt', 'createdAt', { unique: false });
+      } else {
+        const transactionsStore = e.target.transaction.objectStore('transactions');
+        if (!transactionsStore.indexNames.contains('sessionId')) transactionsStore.createIndex('sessionId', 'sessionId', { unique: false });
+        if (!transactionsStore.indexNames.contains('customerId')) transactionsStore.createIndex('customerId', 'customerId', { unique: false });
+        if (!transactionsStore.indexNames.contains('createdAt')) transactionsStore.createIndex('createdAt', 'createdAt', { unique: false });
       }
 
       // Store for customer profiles (Phase 3 — Customer Intelligence)
@@ -317,6 +326,26 @@ export async function importDatabase(jsonData) {
           await dbPut(storeName, item);
         }
       }
+    }
+  }
+}
+
+/**
+ * Clear all data from IndexedDB (Useful for logout to prevent cross-tenant data bleed)
+ */
+export async function clearAllData() {
+  const db = await initDB();
+  const stores = ['settings', 'sessions', 'customers', 'transactions', 'profiles'];
+  
+  for (const storeName of stores) {
+    if (db.objectStoreNames.contains(storeName)) {
+      await new Promise((resolve, reject) => {
+        const tx = db.transaction(storeName, 'readwrite');
+        const store = tx.objectStore(storeName);
+        const req = store.clear();
+        req.onsuccess = resolve;
+        req.onerror = reject;
+      });
     }
   }
 }

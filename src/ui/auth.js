@@ -1,5 +1,6 @@
-import { signInShop, getCurrentShopId, fetchShopProfile, getSupabase } from '../store/supabase.js';
+import { signInShop, getCurrentShopId, fetchShopProfile, getSupabase, signOutShop } from '../store/supabase.js';
 import { initSyncEngine } from '../store/sync.js';
+import { clearAllData } from '../store/database.js';
 
 export async function initAuth() {
   const shopId = getCurrentShopId();
@@ -100,12 +101,25 @@ function setupAuthListeners() {
       // Reload to apply auth state properly
       window.location.reload();
     } catch (err) {
-      errorMsg.textContent = 'بيانات الدخول غير صحيحة، أو لا يوجد اتصال بالإنترنت.';
+      errorMsg.textContent = err.message === 'Invalid login credentials' ? 'البيانات غير صحيحة' : 'خطأ في الاتصال بالسيرفر';
       errorMsg.style.display = 'block';
       btn.textContent = 'دخول';
       btn.disabled = false;
     }
   });
+
+  const logoutBtn = document.getElementById('logoutBtn');
+  if (logoutBtn) {
+    logoutBtn.addEventListener('click', async () => {
+      if (confirm('هل أنت متأكد من تسجيل الخروج؟ سيتم مسح البيانات المحلية من هذا الجهاز.')) {
+        await signOutShop();
+        await clearAllData();
+        localStorage.removeItem('doorak_pin');
+        localStorage.removeItem('doorak_last_unlock');
+        window.location.reload();
+      }
+    });
+  }
 }
 
 function setupPinListeners(onSuccess) {

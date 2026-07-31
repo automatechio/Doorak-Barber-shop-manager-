@@ -10,7 +10,6 @@ import { setAnalyticsFilter } from './logic/analytics.js';
 import { assignOrStartService, cancelCustomer, getProposedAutoAssignment } from './logic/queue.js';
 import { initSyncEngine } from './store/sync.js';
 import { registerSW } from 'virtual:pwa-register';
-import { initSettingsUI } from './ui/settings.js';
 import { render } from './ui/renderer.js';
 import { initNavigation } from './ui/navigation.js';
 import { initAuth } from './ui/auth.js';
@@ -78,7 +77,6 @@ async function init() {
 
   // Wire up navigation
   initNavigation();
-  initSettingsUI();
 
   // ─── Auto Assign Logic ──────────────────────────────
   function checkAutoAssign() {
@@ -221,8 +219,23 @@ async function init() {
   });
 
   // ─── Settings ───────────────────────────────────────
-  $('settingsButton').onclick = openSettingsDialog;
-  $('settingsNav').onclick = openSettingsDialog;
+  $('settingsNav').onclick = () => {
+    $('pinDialog').showModal();
+    $('pinInput').focus();
+  };
+
+  $('confirmPinBtn').onclick = (e) => {
+    e.preventDefault();
+    const pin = $('pinInput').value;
+    if (pin === '0000' || pin === '1234') {
+      $('pinInput').value = '';
+      $('pinDialog').close();
+      openSettingsDialog();
+    } else {
+      alert('رمز الدخول غير صحيح');
+      $('pinInput').value = '';
+    }
+  };
   $('saveSettings').onclick = (e) => {
     e.preventDefault();
     saveSettings(() => render(callbacks));
@@ -248,10 +261,32 @@ async function init() {
           alert('تم استيراد البيانات بنجاح! سيتم إعادة تشغيل التطبيق.');
           window.location.reload();
         } catch (err) {
-          alert('حدث خطأ أثناء الاستيراد: ' + err.message);
+          console.error('Import failed:', err);
+          alert('فشل استيراد البيانات.');
         }
       };
       reader.readAsText(file);
+    };
+  }
+
+  const forceSyncBtn = $('forceSyncBtn');
+  if (forceSyncBtn) {
+    forceSyncBtn.onclick = async () => {
+      if (!confirm('هل أنت متأكد أنك تريد رفع كل البيانات المحلية للسحابة؟ (يستخدم عند مسح قاعدة البيانات بالخطأ)')) return;
+      
+      forceSyncBtn.textContent = 'جاري الرفع...';
+      const stores = ['customers', 'transactions', 'profiles'];
+      const { dbGetAll, dbPut } = await import('./store/database.js');
+      for (const s of stores) {
+        const records = await dbGetAll(s);
+        for (const r of records) {
+          r.is_dirty = 1;
+          await dbPut(s, r, null, { syncInject: true });
+        }
+      }
+      
+      forceSyncBtn.textContent = 'تم الرفع! سيتم مزامنة البيانات...';
+      setTimeout(() => forceSyncBtn.textContent = 'إجبار الرفع ☁️', 4000);
     };
   }
 
